@@ -22,7 +22,7 @@
   <!-- Ana başlık (tflspor düzeni) -->
   <header class="head">
     <div class="container head-inner">
-      <a href="#videolar" class="brand">
+      <a href="#oyunlar" class="brand">
         <span class="brand-mark" aria-hidden="true">EO</span>
         <span class="brand-text">
           <strong>Eğitsel Oyun</strong>
@@ -30,7 +30,7 @@
         </span>
       </a>
       <nav class="nav" aria-label="Ana menü">
-        <a href="#videolar">Videolar</a>
+        <a href="#oyunlar">Oyunlar</a>
         <a href="#magaza">Mağaza</a>
         <a href="https://www.instagram.com/egitseloyun/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </nav>
@@ -46,12 +46,12 @@
   </nav>
 
   <main>
-    <section id="videolar" class="section">
+    <section id="oyunlar" class="section">
       <div class="container">
         <div class="sech">
           <div>
-            <h1>Oyun Videoları</h1>
-            <p class="muted">@egitseloyun arşivinden seçkin sınıf ve saha oyunları</p>
+            <h1>Oyunlar</h1>
+            <p class="muted">Seçkin sınıf ve saha oyunları</p>
           </div>
           <div class="controls">
             <input type="search" id="searchInput" class="input" placeholder="Oyun ara..." aria-label="Oyun ara">
@@ -66,12 +66,12 @@
               <input type="checkbox" id="noMaterialCheck">
               <span>Malzemesiz</span>
             </label>
-            <span class="count" id="resultCount">6 video</span>
+            <span class="count" id="resultCount">6 oyun</span>
           </div>
         </div>
 
         <div class="video-grid" id="videoGrid"></div>
-        <p class="empty" id="emptyState" hidden>Aramanızla eşleşen video bulunamadı.</p>
+        <p class="empty" id="emptyState" hidden>Aramanızla eşleşen oyun bulunamadı.</p>
       </div>
     </section>
 
@@ -110,7 +110,6 @@
       <ol id="modalSteps"></ol>
     </div>
     <div class="modal-foot">
-      <a id="modalInstagram" class="btn-outline" target="_blank" rel="noopener noreferrer">Instagram'da Aç</a>
       <button type="button" class="btn" onclick="window.print()">Yazdır</button>
     </div>
   </dialog>

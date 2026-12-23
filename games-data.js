@@ -1,4 +1,4 @@
-/* Gerçek @egitseloyun Reels arşivi ve mağaza verisi */
+/* Oyun ve mağaza verisi */
 window.EGITSEL_DATA = {
   categories: [
     { id: "all", label: "Tümü" },
@@ -18,8 +18,6 @@ window.EGITSEL_DATA = {
       ages: "Okul Öncesi · İlkokul",
       likes: 2804,
       date: "2026-11-29",
-      reelCode: "DgUhQXpRnoC",
-      reelUrl: "https://www.instagram.com/egitseloyun/reel/DgUhQXpRnoC/",
       summary: "Doğru cevabı değil, farklı cevapları aramayı öğreten ıraksak düşünme etkinliği.",
       steps: [
         "Grup çember veya sıra düzeninde oturur.",
@@ -38,8 +36,6 @@ window.EGITSEL_DATA = {
       ages: "İlkokul · Ortaokul",
       likes: 1824,
       date: "2026-12-20",
-      reelCode: "DhKl7YSxPH4",
-      reelUrl: "https://www.instagram.com/egitseloyun/reel/DhKl7YSxPH4/",
       summary: "Tekerleme, ritim ve mimikle kendini ifade etmeyi birleştiren geleneksel çember oyunu.",
       steps: [
         "Oyuncular geniş bir çember oluşturur; bir oyuncu ortaya geçer.",
@@ -58,8 +54,6 @@ window.EGITSEL_DATA = {
       ages: "Ortaokul · Lise",
       likes: 792,
       date: "2026-12-13",
-      reelCode: "Dg5kUu9RV3Y",
-      reelUrl: "https://www.instagram.com/egitseloyun/reel/Dg5kUu9RV3Y/",
       summary: "Soğuk kış günlerinde sınıf düzenini bozmadan enerji ve odak tazeleyen oyun.",
       steps: [
         "Öğrenciler sınıf içinde çember veya sıra düzeninde yerini alır.",
@@ -78,8 +72,6 @@ window.EGITSEL_DATA = {
       ages: "Ortaokul · Lise",
       likes: 463,
       date: "2026-12-14",
-      reelCode: "Dg8MevURFYG",
-      reelUrl: "https://www.instagram.com/egitseloyun/reel/Dg8MevURFYG/",
       summary: "Dikkat, gözlem ve yüz ifadesi okumaya dayalı geleneksel Türk tahmin oyunu.",
       steps: [
         "Oyuncular iki takıma ayrılır ve karşılıklı oturur.",
@@ -98,8 +90,6 @@ window.EGITSEL_DATA = {
       ages: "İlkokul · Ortaokul",
       likes: 147,
       date: "2026-12-16",
-      reelCode: "DhBJXwtRpI8",
-      reelUrl: "https://www.instagram.com/egitseloyun/reel/DhBJXwtRpI8/",
       summary: "Top elden ele geçerken belirsiz zamanlamayla dikkati canlı tutan açık alan oyunu.",
       steps: [
         "Oyuncular çember olur ve bir topu elden ele geçirmeye başlar.",
@@ -118,8 +108,6 @@ window.EGITSEL_DATA = {
       ages: "Ortaokul · Lise",
       likes: 320,
       date: "2026-11-22",
-      reelCode: "DgDBPk1R_UL",
-      reelUrl: "https://www.instagram.com/egitseloyun/reel/DgDBPk1R_UL/",
       summary: "Geniş gruplarla açık sahada ritim, koordinasyon ve hız geliştiren çember oyunu.",
       steps: [
         "Tüm grup açık alanda geniş bir çember oluşturur.",
