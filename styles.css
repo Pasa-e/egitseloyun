@@ -1,0 +1,650 @@
+:root {
+  --bg: #ffffff;
+  --soft: #f6f5f2;
+  --orange: #e85d04;
+  --orangeD: #c44900;
+  --ink: #16181d;
+  --body: #33363c;
+  --mute: #5d6068;
+  --hair: #e3e1dc;
+  --grid: #d6d3cc;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 1. Üst koyu bilgi şeridi (tflspor .util) */
+.util {
+  background: var(--ink);
+  color: #d8d9dc;
+  font-size: 13.5px;
+}
+
+.util-inner {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 2. Beyaz başlık (tflspor .head) */
+.head {
+  background: #ffffff;
+  border-bottom: 1px solid var(--hair);
+}
+
+.head-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #ffffff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-text strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.brand-text span {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+.cart-btn {
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cart-btn:hover,
+.cart-btn.has-items {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+
+/* 3. Tam genişlik turuncu kategori şeridi (tflspor nav.rail) */
+.rail {
+  background: var(--orange);
+  border-bottom: 3px solid var(--orangeD);
+}
+
+.rail-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.rail-item {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font: inherit;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.rail-item:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.rail-item svg {
+  width: 28px;
+  height: 28px;
+  stroke: #ffffff;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s ease;
+}
+
+.rail-item span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.rail-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.rail-item:hover svg {
+  transform: translateY(-2px);
+}
+
+.rail-item.active {
+  background: var(--orangeD);
+}
+
+.rail-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #ffffff;
+}
+
+/* Bölümler ve tflspor .sech başlık çizgisi */
+.section {
+  padding: 44px 0 64px;
+}
+
+.section-alt {
+  background: var(--soft);
+  border-top: 1px solid var(--hair);
+}
+
+.sech {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 3px solid var(--ink);
+  flex-wrap: wrap;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+}
+
+h1 { font-size: clamp(32px, 3.6vw, 44px); }
+h2 { font-size: clamp(28px, 3vw, 38px); }
+h3 { font-size: 24px; }
+h4 { font-size: 18px; margin-top: 14px; }
+
+.muted {
+  margin: 4px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input, .select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--grid);
+  font: inherit;
+  font-size: 14px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.input:focus, .select:focus {
+  outline: 2px solid var(--orange);
+  outline-offset: -1px;
+}
+
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+  pointer-events: none;
+  margin-top: -3px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--body);
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-label input {
+  accent-color: var(--orange);
+}
+
+.count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange);
+  margin-left: 4px;
+}
+
+/* Video Grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: #ffffff;
+  border: 1px solid var(--grid);
+  display: flex;
+  flex-direction: column;
+}
+
+.embed-box {
+  width: 100%;
+  height: 440px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--grid);
+  overflow: hidden;
+}
+
+.embed-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange);
+}
+
+.card-meta span:last-child {
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.card-summary {
+  margin: 0;
+  font-size: 15px;
+  color: var(--body);
+  flex: 1;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Mağaza Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--grid);
+  border-left: 1px solid var(--grid);
+}
+
+.product-card {
+  background: #ffffff;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-type {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.product-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--body);
+  flex: 1;
+}
+
+.product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Butonlar */
+.btn, .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn {
+  background: var(--orange);
+  color: #ffffff;
+  border: 1px solid var(--orange);
+}
+
+.btn:hover {
+  background: var(--orangeD);
+  border-color: var(--orangeD);
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--grid);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+.btn-full { width: 100%; height: 42px; }
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--grid);
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* Modal */
+.modal {
+  border: 2px solid var(--ink);
+  padding: 0;
+  max-width: 540px;
+  width: calc(100% - 32px);
+}
+
+.modal::backdrop { background: rgba(22, 24, 29, 0.55); }
+
+.modal-head, .modal-foot {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-head {
+  border-top: 4px solid var(--orange);
+  border-bottom: 1px solid var(--hair);
+}
+
+.modal-foot { border-top: 1px solid var(--hair); }
+.modal-body { padding: 20px; font-size: 15px; color: var(--body); }
+.modal-body ol { padding-left: 20px; margin: 8px 0 0; }
+.modal-body li { margin-bottom: 6px; }
+.meta-tag { font-size: 13px; font-weight: 600; color: var(--orange); display: block; margin-bottom: 4px; }
+
+/* Sepet Çekmecesi */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 24, 29, 0.45);
+  z-index: 40;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 100%;
+  background: #ffffff;
+  z-index: 50;
+  border-left: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-head {
+  padding: 16px 20px;
+  border-top: 4px solid var(--orange);
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-body {
+  padding: 16px 20px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--grid);
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.drawer-foot {
+  padding: 16px 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkout-msg {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #166534;
+}
+
+.empty {
+  text-align: center;
+  color: var(--mute);
+  padding: 40px 0;
+}
+
+/* Footer (tflspor koyu footer) */
+.footer {
+  background: var(--ink);
+  color: #c9cad0;
+  padding: 28px 0;
+  font-size: 14px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer a:hover { color: var(--orange); }
+
+@media (max-width: 960px) {
+  .video-grid, .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rail-item { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+}
+
+@media (max-width: 640px) {
+  .video-grid, .product-grid { grid-template-columns: 1fr; }
+  .rail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { display: none; }
+  .controls { width: 100%; }
+  .input { flex: 1; }
+}

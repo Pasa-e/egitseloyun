@@ -1,11 +1,143 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eğitsel</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eğitsel Oyun — Emre Eren</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>eğitsel</h1>
+
+  <!-- Üst koyu bilgi şeridi (tflspor düzeni) -->
+  <div class="util">
+    <div class="container util-inner">
+      <span id="todayDate"></span>
+      <span>@egitseloyun · 134K+ Takipçi</span>
+    </div>
+  </div>
+
+  <!-- Ana başlık (tflspor düzeni) -->
+  <header class="head">
+    <div class="container head-inner">
+      <a href="#videolar" class="brand">
+        <span class="brand-mark" aria-hidden="true">EO</span>
+        <span class="brand-text">
+          <strong>Eğitsel Oyun</strong>
+          <span>Emre Eren · Kütüphane</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="#videolar">Videolar</a>
+        <a href="#magaza">Mağaza</a>
+        <a href="https://www.instagram.com/egitseloyun/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <button type="button" class="cart-btn" id="openCartBtn">
+        Sepet (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Tam genişlik turuncu kategori şeridi (tflspor rail düzeni) -->
+  <nav class="rail" aria-label="Oyun kategorileri">
+    <div class="container rail-grid" id="categoryList" role="tablist"></div>
+  </nav>
+
+  <main>
+    <section id="videolar" class="section">
+      <div class="container">
+        <div class="sech">
+          <div>
+            <h1>Oyun Videoları</h1>
+            <p class="muted">@egitseloyun arşivinden seçkin sınıf ve saha oyunları</p>
+          </div>
+          <div class="controls">
+            <input type="search" id="searchInput" class="input" placeholder="Oyun ara..." aria-label="Oyun ara">
+            <div class="select-wrap">
+              <select id="sortSelect" class="select" aria-label="Sırala">
+                <option value="popular">En Popüler</option>
+                <option value="newest">En Yeni</option>
+                <option value="az">A–Z</option>
+              </select>
+            </div>
+            <label class="check-label">
+              <input type="checkbox" id="noMaterialCheck">
+              <span>Malzemesiz</span>
+            </label>
+            <span class="count" id="resultCount">6 video</span>
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+        <p class="empty" id="emptyState" hidden>Aramanızla eşleşen video bulunamadı.</p>
+      </div>
+    </section>
+
+    <section id="magaza" class="section section-alt">
+      <div class="container">
+        <div class="sech">
+          <div>
+            <h2>Mağaza</h2>
+            <p class="muted">Öğretmenler ve okullar için basılı ve dijital oyun materyalleri</p>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Eğitsel Oyun — Emre Eren</span>
+      <a href="https://www.instagram.com/egitseloyun/" target="_blank" rel="noopener noreferrer">@egitseloyun</a>
+    </div>
+  </footer>
+
+  <!-- Oyun Kuralları Modalı -->
+  <dialog class="modal" id="rulesModal">
+    <div class="modal-head">
+      <div>
+        <span class="meta-tag" id="modalMeta"></span>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="modalSummary"></p>
+      <h4>Nasıl Oynanır?</h4>
+      <ol id="modalSteps"></ol>
+    </div>
+    <div class="modal-foot">
+      <a id="modalInstagram" class="btn-outline" target="_blank" rel="noopener noreferrer">Instagram'da Aç</a>
+      <button type="button" class="btn" onclick="window.print()">Yazdır</button>
+    </div>
+  </dialog>
+
+  <!-- Sepet Çekmecesi -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Sepet" hidden>
+    <div class="drawer-head">
+      <h3>Sepet</h3>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Sepeti kapat">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="subtotal">
+        <span>Toplam</span>
+        <strong id="cartTotal">0 TL</strong>
+      </div>
+      <form id="checkoutForm" class="checkout-form" hidden>
+        <input type="text" id="custName" class="input" placeholder="Ad Soyad" required>
+        <input type="text" id="custContact" class="input" placeholder="E-posta veya Telefon" required>
+        <button type="submit" class="btn btn-full">Sipariş Talebi Oluştur</button>
+      </form>
+      <p class="checkout-msg" id="checkoutMsg" hidden></p>
+    </div>
+  </aside>
+
+  <script src="games-data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
