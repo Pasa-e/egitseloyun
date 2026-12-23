@@ -33,7 +33,6 @@
     modalTitle: document.getElementById("modalTitle"),
     modalSummary: document.getElementById("modalSummary"),
     modalSteps: document.getElementById("modalSteps"),
-    modalInstagram: document.getElementById("modalInstagram"),
     closeModalBtn: document.getElementById("closeModalBtn"),
     openCartBtn: document.getElementById("openCartBtn"),
     closeCartBtn: document.getElementById("closeCartBtn"),
@@ -122,7 +121,7 @@
 
   function renderVideos() {
     var list = getFilteredGames();
-    els.resultCount.textContent = list.length + " video";
+    els.resultCount.textContent = list.length + " oyun";
     els.emptyState.hidden = list.length > 0;
     els.videoGrid.innerHTML = "";
 
@@ -130,9 +129,6 @@
       var card = document.createElement("article");
       card.className = "video-card";
       card.innerHTML =
-        '<div class="embed-box">' +
-          '<iframe src="https://www.instagram.com/reel/' + g.reelCode + '/embed/" loading="lazy" allowtransparency="true" allowfullscreen="true" title="' + g.title + '"></iframe>' +
-        '</div>' +
         '<div class="card-body">' +
           '<div class="card-meta">' +
             '<span>' + g.categoryLabel + ' · ' + g.duration + '</span>' +
@@ -142,7 +138,6 @@
           '<p class="card-summary">' + g.summary + '</p>' +
           '<div class="card-actions">' +
             '<button type="button" class="btn" data-rules="' + g.id + '">Kurallar</button>' +
-            '<a class="btn-outline" href="' + g.reelUrl + '" target="_blank" rel="noopener noreferrer">Instagram</a>' +
           '</div>' +
         '</div>';
       els.videoGrid.appendChild(card);
@@ -156,7 +151,6 @@
     els.modalTitle.textContent = g.title;
     els.modalSummary.textContent = g.summary;
     els.modalSteps.innerHTML = g.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
-    els.modalInstagram.href = g.reelUrl;
     els.rulesModal.showModal();
   }
 

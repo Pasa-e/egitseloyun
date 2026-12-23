@@ -342,21 +342,6 @@ h4 { font-size: 18px; margin-top: 14px; }
   flex-direction: column;
 }
 
-.embed-box {
-  width: 100%;
-  height: 440px;
-  background: var(--soft);
-  border-bottom: 1px solid var(--grid);
-  overflow: hidden;
-}
-
-.embed-box iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
 .card-body {
   padding: 18px;
   display: flex;

@@ -6,3 +6,6 @@ compatibility_date = "2025-11-01"
 directory = "./"
 binding = "ASSETS"
 run_worker_first = true
+
+# PR önizlemeleri (npx wrangler preview) bu bloğu ister
+[previews]
